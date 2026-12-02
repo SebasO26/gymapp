@@ -1,8 +1,37 @@
 import { API_URL } from "./config.js";
 
 export async function getMember() {
-    const response = await fetch(API_URL+'/members')
-    console.log(response.json());
+    try {
+        const response = await fetch(API_URL + '/members')
+        console.log(response.json());
+    } catch (error) {
+        console.error("Error: ", error)
+    }
+}
+
+export async function createMember(member) {
+    try {
+        const response = await fetch(
+            API_URL + '/members',
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(member)
+            }
+        )
+
+        if(!response.ok) {
+            throw new Error("")
+        }
+    } catch (error) {
+        console.error('Error: ', error)
+    }
+}
+
+export async function deleteMember(id) {
+
 }
 
 getMember();
