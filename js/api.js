@@ -23,15 +23,33 @@ export async function createMember(member) {
         )
 
         if(!response.ok) {
-            throw new Error("")
+            throw new Error("Error al crear el miembro");
         }
+
+        const data = await response.json();
+        return data;
+
     } catch (error) {
         console.error('Error: ', error)
     }
 }
 
 export async function deleteMember(id) {
+    try {
+        const response = await fetch(
+            API_URL + `/members/${id}`,
+            {
+                method : "DELETE"
+            }
+        );
 
+        if (!response.ok) {
+            throw new Error("Error al eliminar el miembro");
+        }
+        
+        return true;
+
+    } catch (error) {
+        console.error('Error: ', error);
+    }
 }
-
-getMember();
