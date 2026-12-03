@@ -1,0 +1,3 @@
+'EOF' >> .gitignore
+node_modules/
+EOF
