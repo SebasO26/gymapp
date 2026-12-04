@@ -3,6 +3,21 @@ import { getMember, createMember, deleteMember } from "./api.js";
 const regist = document.getElementById('member_regist');
 const charge = document.getElementById('charge');
 const member_list = document.getElementById('member_list');
+const name = document.getElementById('nombre');
+const doc = document.getElementById('documento');
+const birdth = document.getElementById('fecha_nacimiento');
+const membership = document.getElementById('membresia');
+
+async function getNextId() {
+    const members = await getMember();
+
+    const maxId = members.reduce((max, member) => {
+        const id = Number(member.id);
+        return Number.isInteger(id) && id > max ? id : max;
+    }, 0);
+
+    return String(maxId + 1);
+}
 
 async function chargeData() {
     const members = await getMember();
@@ -63,5 +78,77 @@ window.deleter = async function (id) {
         });
     }
 };
+
+async function validateFields() {
+    const fields = [
+        { input: name, message: "El nombre es obligatorio." },
+        { input: doc, message: "El documento es obligatorio." },
+        { input: birdth, message: "La fecha de nacimiento es obligatoria." },
+        { input: membership, message: "Debes seleccionar una membresía." }
+    ];
+
+    const emptyFields = fields.filter(field => field.input.value.trim() === "");
+
+    for (const field of emptyFields) {
+        await Swal.fire({
+            title: "Campo vacío",
+            text: field.message,
+            icon: "warning",
+            returnFocus: false
+        });
+    }
+
+    if (emptyFields.length > 0) {
+        emptyFields[0].input.focus();
+        return false;
+    }
+
+    return true;
+}
+
+async function registData(event) {
+    event.preventDefault();
+
+    if (!(await validateFields())) return;
+
+    const result = await Swal.fire({
+        title: "¿Estás seguro?",
+        text: "¿Deseas registrar el usuario?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Sí, registrar",
+        cancelButtonText: "Cancelar",
+        reverseButtons: true
+    });
+
+    if (result.isConfirmed) {
+        const memberData = {
+            id: await getNextId(),
+            name: name.value.trim(),
+            document: doc.value.trim(),
+            birthDate: birdth.value,
+            plan: membership.value
+        };
+
+        await createMember(memberData);
+
+        await Swal.fire({
+            title: "¡Registrado!",
+            text: "El miembro ha sido registrado correctamente.",
+            icon: "success"
+        });
+
+        regist.form?.reset();
+        await chargeData();
+    } else if (result.dismiss === Swal.DismissReason.cancel) {
+        await Swal.fire({
+            title: "Cancelado",
+            text: "El miembro no fue registrado.",
+            icon: "error"
+        });
+    }
+}
+
+regist.addEventListener('click', registData);
 
 chargeData();
