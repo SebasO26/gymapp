@@ -27,14 +27,6 @@
       "document": "1003003",
       "birthDate": "2001-07-05",
       "plan": "Trimestral"
-    },
-    {
-      "id": "YNiFvcM6nSQ",
-      "name": "Sebastian",
-      "document": "10002983",
-      "birthDate": "2005-04-26",
-      "plan": "mensual"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
