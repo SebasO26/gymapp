@@ -3,9 +3,21 @@ import { API_URL } from "./config.js";
 export async function getMember() {
     try {
         const response = await fetch(API_URL + '/members')
-        console.log(response.json());
+        if (!response.ok) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Error al traer los miembros."
+            });
+        }
+        const data = await response.json();
+        return data;
     } catch (error) {
-        console.error("Error: ", error)
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Error en la conexión con la API."
+        });
     }
 }
 
@@ -22,15 +34,23 @@ export async function createMember(member) {
             }
         )
 
-        if(!response.ok) {
-            throw new Error("Error al crear el miembro");
+        if (!response.ok) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Error al crear el miembro."
+            });
         }
 
         const data = await response.json();
         return data;
 
     } catch (error) {
-        console.error('Error: ', error)
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Error en la conexión con la API."
+        });
     }
 }
 
@@ -39,17 +59,25 @@ export async function deleteMember(id) {
         const response = await fetch(
             API_URL + `/members/${id}`,
             {
-                method : "DELETE"
+                method: "DELETE"
             }
         );
 
         if (!response.ok) {
-            throw new Error("Error al eliminar el miembro");
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Error al eliminar el miembro."
+            });
         }
-        
+
         return true;
 
     } catch (error) {
-        console.error('Error: ', error);
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Error en la conexión con la API."
+        });
     }
 }

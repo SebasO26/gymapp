@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,6 +8,7 @@
     <title>Panel de administración | GymBull</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body class="min-h-screen bg-black text-white">
@@ -28,8 +28,7 @@
                 </p>
             </div>
 
-            <button
-                type="button"
+            <button type="button"
                 class="bg-red-600 hover:bg-red-700 px-5 py-2.5 rounded-lg font-semibold transition duration-300">
                 Cerrar sesión
             </button>
@@ -79,12 +78,7 @@
                         Nombre completo
                     </label>
 
-                    <input
-                        type="text"
-                        id="nombre"
-                        name="nombre"
-                        placeholder="Ej. Juan Pérez"
-                        required
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required
                         class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
                 </div>
 
@@ -94,42 +88,7 @@
                         Número de documento
                     </label>
 
-                    <input
-                        type="text"
-                        id="documento"
-                        name="documento"
-                        placeholder="Ej. 1234567890"
-                        required
-                        class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
-                </div>
-
-                <!-- Teléfono -->
-                <div>
-                    <label for="telefono" class="block text-sm font-medium text-gray-300 mb-2">
-                        Teléfono
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="telefono"
-                        name="telefono"
-                        placeholder="Ej. 3001234567"
-                        required
-                        class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
-                </div>
-
-                <!-- Correo -->
-                <div>
-                    <label for="correo" class="block text-sm font-medium text-gray-300 mb-2">
-                        Correo electrónico
-                    </label>
-
-                    <input
-                        type="email"
-                        id="correo"
-                        name="correo"
-                        placeholder="Ej. usuario@gmail.com"
-                        required
+                    <input type="text" id="documento" name="documento" placeholder="Ej. 1234567890" required
                         class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
                 </div>
 
@@ -139,11 +98,7 @@
                         Fecha de nacimiento
                     </label>
 
-                    <input
-                        type="date"
-                        id="fecha_nacimiento"
-                        name="fecha_nacimiento"
-                        required
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required
                         class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
                 </div>
 
@@ -153,10 +108,7 @@
                         Tipo de membresía
                     </label>
 
-                    <select
-                        id="membresia"
-                        name="membresia"
-                        required
+                    <select id="membresia" name="membresia" required
                         class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
 
                         <option value="" disabled selected>Selecciona una membresía</option>
@@ -171,9 +123,8 @@
                 <!-- Botón -->
                 <div class="md:col-span-2 flex justify-end">
 
-                    <button
-                        type="submit"
-                        class="w-full sm:w-auto bg-red-600 hover:bg-red-700 px-8 py-3 rounded-lg font-bold transition duration-300">
+                    <button id="member_regist" type="submit"
+                        class="cursor-pointer w-full sm:w-auto bg-red-600 hover:bg-red-700 px-8 py-3 rounded-lg font-bold transition duration-300">
                         Registrar socio
                     </button>
 
@@ -211,19 +162,24 @@
 
                             <th class="px-4 py-4 rounded-tl-lg">Nombre</th>
                             <th class="px-4 py-4">Documento</th>
-                            <th class="px-4 py-4">Teléfono</th>
-                            <th class="px-4 py-4">Correo</th>
-                            <th class="px-4 py-4 rounded-tr-lg">Membresía</th>
-
+                            <th class="px-4 py-4">Cumpleaños</th>
+                            <th class="px-4 py-4">Membresía</th>
+                            <th class="px-4 py-4 rounded-tr-lg"></th>
                         </tr>
 
                     </thead>
 
-                    <tbody>
+                    <tbody id="member_list">
 
                         <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr id="charge">
                             <td colspan="5" class="text-center text-gray-500 py-10 border-b border-gray-800">
-                                No hay socios registrados todavía.
+                                Cargando socios...
                             </td>
                         </tr>
 
@@ -253,6 +209,6 @@
 
 </body>
 
-<script type="module" src="../js/api.js"></script>
+<script type="module" src="../js/panel.js"></script>
 
 </html>
