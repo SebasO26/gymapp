@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de administración | GymBull</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="min-h-screen bg-black text-white">
+
+    <!-- ENCABEZADO -->
+    <header class="bg-gray-900 border-b border-gray-800 px-6 py-5">
+
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+
+            <div>
+                <h1 class="text-3xl font-black tracking-wider">
+                    <span class="text-red-600">GYM</span><span class="text-white">BULL</span>
+                </h1>
+
+                <p class="text-blue-500 text-xs font-bold tracking-widest mt-1">
+                    PANEL DE ADMINISTRACIÓN
+                </p>
+            </div>
+
+            <button type="button"
+                class="bg-red-600 hover:bg-red-700 px-5 py-2.5 rounded-lg font-semibold transition duration-300">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <section class="mb-10">
+
+            <h2 class="text-2xl font-bold">
+                Bienvenido a <span class="text-red-500">GymBull</span>
+            </h2>
+
+            <p class="text-gray-400 mt-2">
+                Administra las inscripciones y consulta la información de tus socios.
+            </p>
+
+        </section>
+
+
+        <!-- FORMULARIO DE INSCRIPCIÓN -->
+        <section class="bg-gray-900 border border-gray-800 rounded-2xl p-6 mb-10">
+
+            <div class="mb-6">
+
+                <h3 class="text-xl font-bold">
+                    <span class="text-red-500">01.</span>
+                    Inscripción de socios
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-1">
+                    Completa los siguientes campos para inscribir un nuevo socio.
+                </p>
+
+            </div>
+
+            <form action="#" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <!-- Nombre -->
+                <div>
+                    <label for="nombre" class="block text-sm font-medium text-gray-300 mb-2">
+                        Nombre completo
+                    </label>
+
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required
+                        class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+
+                <!-- Documento -->
+                <div>
+                    <label for="documento" class="block text-sm font-medium text-gray-300 mb-2">
+                        Número de documento
+                    </label>
+
+                    <input type="text" id="documento" name="documento" placeholder="Ej. 1234567890" required
+                        class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+
+                <!-- Fecha de nacimiento -->
+                <div>
+                    <label for="fecha_nacimiento" class="block text-sm font-medium text-gray-300 mb-2">
+                        Fecha de nacimiento
+                    </label>
+
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required
+                        class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+
+                <!-- Tipo de membresía -->
+                <div>
+                    <label for="membresia" class="block text-sm font-medium text-gray-300 mb-2">
+                        Tipo de membresía
+                    </label>
+
+                    <select id="membresia" name="membresia" required
+                        class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+
+                        <option value="" disabled selected>Selecciona una membresía</option>
+                        <option value="mensual">Mensual</option>
+                        <option value="trimestral">Trimestral</option>
+                        <option value="semestral">Semestral</option>
+                        <option value="anual">Anual</option>
+
+                    </select>
+                </div>
+
+                <!-- Botón -->
+                <div class="md:col-span-2 flex justify-end">
+
+                    <button id="member_regist" type="submit"
+                        class="cursor-pointer w-full sm:w-auto bg-red-600 hover:bg-red-700 px-8 py-3 rounded-lg font-bold transition duration-300">
+                        Registrar socio
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- LISTA DE SOCIOS -->
+        <section class="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+
+            <div class="mb-6">
+
+                <h3 class="text-xl font-bold">
+                    <span class="text-blue-500">02.</span>
+                    Lista de socios
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-1">
+                    Consulta los socios inscritos en GymBull.
+                </p>
+
+            </div>
+
+            <!-- Tabla -->
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left border-collapse">
+
+                    <thead>
+
+                        <tr class="bg-black text-gray-300 text-sm">
+
+                            <th class="px-4 py-4 rounded-tl-lg">Nombre</th>
+                            <th class="px-4 py-4">Documento</th>
+                            <th class="px-4 py-4">Cumpleaños</th>
+                            <th class="px-4 py-4">Membresía</th>
+                            <th class="px-4 py-4 rounded-tr-lg"></th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="member_list">
+
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr id="charge">
+                            <td colspan="5" class="text-center text-gray-500 py-10 border-b border-gray-800">
+                                Cargando socios...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="text-center py-6 border-t border-gray-800 mt-10">
+
+        <p class="text-gray-500 text-sm">
+            © 2026 GymBull. Todos los derechos reservados.
+        </p>
+
+        <p class="text-blue-600 text-xs font-bold tracking-widest mt-2">
+            FORJANDO TU MEJOR VERSIÓN
+        </p>
+
+    </footer>
+
+</body>
+
+<script type="module" src="../js/panel.js"></script>
+
+</html>
