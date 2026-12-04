@@ -109,43 +109,57 @@ async function validateFields() {
 async function registData(event) {
     event.preventDefault();
 
-    if (!(await validateFields())) return;
+    if (regist.disabled) return;
+    regist.disabled = true; // bloquea más clics
 
-    const result = await Swal.fire({
-        title: "¿Estás seguro?",
-        text: "¿Deseas registrar el usuario?",
-        icon: "question",
-        showCancelButton: true,
-        confirmButtonText: "Sí, registrar",
-        cancelButtonText: "Cancelar",
-        reverseButtons: true
-    });
+    try {
+        if (!(await validateFields())) return;
 
-    if (result.isConfirmed) {
-        const memberData = {
-            id: await getNextId(),
-            name: name.value.trim(),
-            document: doc.value.trim(),
-            birthDate: birdth.value,
-            plan: membership.value
-        };
-
-        await createMember(memberData);
-
-        await Swal.fire({
-            title: "¡Registrado!",
-            text: "El miembro ha sido registrado correctamente.",
-            icon: "success"
+        const result = await Swal.fire({
+            title: "¿Estás seguro?",
+            text: "¿Deseas registrar el usuario?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Sí, registrar",
+            cancelButtonText: "Cancelar",
+            reverseButtons: true
         });
 
-        regist.form?.reset();
-        await chargeData();
-    } else if (result.dismiss === Swal.DismissReason.cancel) {
+        if (result.isConfirmed) {
+            const memberData = {
+                id: await getNextId(),
+                name: name.value.trim(),
+                document: doc.value.trim(),
+                birthDate: birdth.value,
+                plan: membership.value
+            };
+
+            await createMember(memberData);
+
+            await Swal.fire({
+                title: "¡Registrado!",
+                text: "El miembro ha sido registrado correctamente.",
+                icon: "success"
+            });
+
+            regist.form?.reset();
+            await chargeData();
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+            await Swal.fire({
+                title: "Cancelado",
+                text: "El miembro no fue registrado.",
+                icon: "error"
+            });
+        }
+    } catch (error) {
+        console.error(error);
         await Swal.fire({
-            title: "Cancelado",
-            text: "El miembro no fue registrado.",
+            title: "Error",
+            text: "Ocurrió un problema durante el registro.",
             icon: "error"
         });
+    } finally {
+        regist.disabled = false;
     }
 }
 
